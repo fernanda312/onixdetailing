@@ -194,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style></head>
-<body><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="media-1.js"></script><script src="media-2.js"></script><script src="media-3.js"></script><script src="media-4.js"></script><script src="media-5.js"></script><script src="img-swap.js"></script>
+<body><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="media-1.js"></script><script src="media-2.js"></script><script src="media-3.js"></script><script src="media-4.js"></script><script src="media-5.js"></script><script src="img-swap.js?v=2"></script>
 
 <section class="hero" id="inicio">
   <div class="ph"><img src="img/hero.jpg" alt="Carro preto de luxo no estúdio ÓNIX" fetchpriority="high"></div>
@@ -404,7 +404,7 @@ renderPacks();
 $$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('act'));b.classList.add('act');renderPacks(b.dataset.cat);});
 $('#bkPack').innerHTML='<option value="">Escolha o pacote</option>'+PACKS.map(p=>`<option>${p.name} — ${mt(p.price)}</option>`).join('');
 let curPack=null;
-function openPack(i){const p=PACKS[i];curPack=p;$('#pmImg').src=IMG[{'Manutenção':'img/maint.jpg','Detailing':'img/detailing.jpg','Proteção':'img/ppf.jpg','Personalização':'img/custom.jpg'}[p.cat]||'img/hero.jpg'];$('#pmName').textContent=p.name;
+function openPack(i){const p=PACKS[i];curPack=p;$('#pmImg').src=IMG[p.cat]||'img/hero.jpg';$('#pmName').textContent=p.name;
 $('#pmPrice').textContent=(p.from?'Desde ':'')+mt(p.price)+' · '+p.time;$('#pmDesc').textContent=p.desc;
 $('#pmInc').innerHTML=p.inc.map(x=>`<li>${x}</li>`).join('');$('#packModal').classList.add('open');}
 $$('.svc').forEach(s=>s.onclick=()=>openPack(PACKS.findIndex(p=>p.cat===s.dataset.cat)));
