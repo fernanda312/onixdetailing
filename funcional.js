@@ -32,8 +32,8 @@
     if(!u||!sbLogado()){openConta('Entre ou crie conta para falar connosco.');return;}
     const txt=$('#chatTxt').value.trim();if(!txt)return;
     db.msgs=[...db.msgs,{email:u.email,name:u.name,txt:txt,at:new Date().toISOString()}];
-    $('#chatTxt').value='';$('#chatMsg').textContent='Mensagem enviada. Respondemos em breve.';
-    try{await sbChatSend(txt);}catch(err){/* fica guardada na conta neste aparelho */}
+    $('#chatTxt').value='';
+    try{await sbChatSend(txt);$('#chatMsg').textContent='Mensagem enviada. Respondemos em breve.';}catch(err){queuePending({tipo:'chat',texto:txt,erro:err.message});$('#chatMsg').textContent='Mensagem guardada neste aparelho. Envio pendente.';}
   };
   $('#bookForm').onsubmit=async function(e){e.preventDefault();const u=user();
     if(!u||!sbLogado()){openConta('Entre ou crie conta para confirmar a reserva.');return;}
@@ -42,11 +42,12 @@
     if(new Date(date+'T'+time.replace('h',':')+':00')<=new Date()){$('#bookMsg').textContent='Escolha um dia e hora futuros.';return;}
     const pack=PACKS.find(p=>packName.startsWith(p.name));
     db.books=[...db.books,{email:u.email,name:u.name,phone:u.phone,pack:packName,car:car,date:date,time:time,note:note,status:'Pendente de confirmação'}];
-    $('#bookMsg').textContent='Reserva registada. Vamos confirmar consigo no chat da sua conta.';e.target.reset();
+    e.target.reset();
     try{await sbSaveOrder({name:u.name,email:u.email,phone:u.phone||'',address:'Reserva no estúdio',pay:'No local',
       items:[{nome:'Reserva: '+(pack?pack.name:packName)+' — '+date+' '+time+' · '+car,qty:1,preco:pack?pack.price:0}],
       total:pack?pack.price:0,notes:'Reserva '+date+' '+time+' · Carro: '+car+(note?' · '+note:'')});
-    }catch(err){}
+      $('#bookMsg').textContent='Reserva registada. Vamos confirmar consigo no chat da sua conta.';
+    }catch(err){queuePending({tipo:'reserva',pack:packName,date:date,time:time,car:car,erro:err.message});$('#bookMsg').textContent='Reserva guardada neste aparelho. O envio para o estúdio ficou pendente.';}
   };
   /* admin protegido: e-mail da proprietária + senha Supabase, fora do menu público */
   const af=$('#adminForm');
@@ -68,4 +69,5 @@
       $('#adminData').innerHTML=html;
     }catch(err){$('#adminMsg').textContent='E-mail ou senha incorretos.';}
   };
+  function queuePending(x){try{var p=JSON.parse(localStorage.getItem('onixdetailing_sb_pendente')||'[]');p.push(x);localStorage.setItem('onixdetailing_sb_pendente',JSON.stringify(p));}catch(e){}}
 })();
