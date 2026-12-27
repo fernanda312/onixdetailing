@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÓNIX — Detailing e Proteção de Pintura</title>
+<meta name="description" content="Detailing, película de proteção, manutenção e personalização de carros.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#050505;--txt:#f4efe7;--mut:#a79f93;--bronze:#c49a5c;--bronze2:#8a642f;--line:rgba(196,154,92,.28)}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(900px 600px at 85% -5%,rgba(138,100,47,.28),transparent 60%),radial-gradient(700px 500px at -10% 35%,rgba(196,154,92,.14),transparent 60%),linear-gradient(180deg,#000,#0b0906 45%,#000);color:var(--txt);font-family:'Manrope',sans-serif;font-size:14.5px;line-height:1.65;font-weight:400;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Marcellus',serif;font-weight:400}
+img{display:block;width:100%}
+a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}
+/* HERO */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{height:100%;object-fit:cover;object-position:center 62%;animation:heroIn 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{clip-path:inset(0 0 100% 0);filter:brightness(.4)}to{clip-path:inset(0 0 0 0);filter:brightness(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 32%,transparent 55%,rgba(0,0,0,.88));pointer-events:none}
+.hero .sweep{position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,rgba(255,235,200,.14) 50%,transparent 58%);transform:translateX(-120%);animation:sweep 5.5s ease-in-out 1.2s infinite;pointer-events:none;z-index:2}
+@keyframes sweep{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px}
+.logo{font-family:'Marcellus',serif;font-size:19px;letter-spacing:.42em}
+.logo small{display:block;font-family:'Manrope';font-size:7.5px;letter-spacing:.44em;color:var(--bronze);margin-top:2px}
+.topBtns{display:flex;gap:8px;align-items:center}
+/* BOTÕES CRIATIVOS */
+.btn{position:relative;overflow:hidden;border:none;color:#14100a;background:linear-gradient(120deg,#3a2a16,#c49a5c 38%,#f0d9a8 52%,#c49a5c 66%,#5c421e);background-size:220% 100%;border-radius:999px;padding:11px 20px 11px 22px;font-size:11px;letter-spacing:.18em;font-weight:700;display:inline-flex;align-items:center;gap:10px;transition:background-position .7s ease,transform .3s ease,box-shadow .3s ease;box-shadow:0 10px 28px rgba(196,154,92,.22)}
+.btn i{font-style:normal;width:20px;height:20px;border-radius:50%;background:#14100a;color:#f0d9a8;display:grid;place-items:center;font-size:12px;letter-spacing:0;transition:transform .35s ease}
+.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 16px 34px rgba(196,154,92,.34)}
+.btn:hover i{transform:translateX(3px) rotate(-35deg)}
+.btn.ghost{background:linear-gradient(120deg,rgba(196,154,92,.16),rgba(0,0,0,.4));color:var(--txt);border:1px solid var(--line);box-shadow:none}
+.btn.ghost i{background:linear-gradient(135deg,#f0d9a8,#c49a5c);color:#14100a}
+.menuBtn{border:1px solid var(--line);background:linear-gradient(135deg,rgba(196,154,92,.28),rgba(0,0,0,.55));color:var(--txt);border-radius:999px;padding:10px 16px;display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.3em;font-weight:600;backdrop-filter:blur(6px)}
+.menuBtn .lines{display:flex;flex-direction:column;gap:3.5px}
+.menuBtn .lines span{display:block;height:1.6px;background:linear-gradient(90deg,#f0d9a8,#c49a5c);border-radius:2px;transition:.35s}
+.menuBtn .lines span:nth-child(1){width:20px}.menuBtn .lines span:nth-child(2){width:13px}.menuBtn .lines span:nth-child(3){width:17px}
+.menuBtn:hover .lines span{width:20px}
+.heroTxt{position:absolute;z-index:4;left:0;right:0;top:15%;text-align:center;padding:0 22px;pointer-events:none}
+.heroTxt .k{font-size:10px;letter-spacing:.5em;color:#e8d5ae;animation:fadeUp 1s .5s both}
+.heroTxt h1{font-size:clamp(52px,16vw,92px);letter-spacing:.24em;margin:6px 0 2px;text-shadow:0 10px 40px rgba(0,0,0,.8)}
+.heroTxt h1 span{display:inline-block;opacity:0;transform:translateY(34px) rotateX(70deg);animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes letter{to{opacity:1;transform:none}}
+.heroTxt .rule{width:0;height:1px;margin:14px auto;background:linear-gradient(90deg,transparent,#e8c98a,transparent);animation:rule 1.2s .9s forwards}
+@keyframes rule{to{width:min(300px,70vw)}}
+.heroTxt .rot{font-family:'Marcellus',serif;font-size:clamp(17px,5vw,24px);letter-spacing:.3em;color:#fff;min-height:34px}
+.heroTxt .rot b{color:#e8c98a;font-weight:400;display:inline-block;animation:wordIn .65s both}
+@keyframes wordIn{from{opacity:0;transform:translateY(16px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.scrollHint{position:absolute;z-index:4;bottom:24px;left:50%;transform:translateX(-50%);font-size:9.5px;letter-spacing:.42em;color:#e8d5ae;text-align:center}
+.scrollHint::after{content:"";display:block;width:1px;height:38px;margin:9px auto 0;background:linear-gradient(#e8c98a,transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+/* MENU */
+.menu{position:fixed;inset:0;z-index:70;background:radial-gradient(700px 500px at 90% 0%,rgba(196,154,92,.3),transparent 60%),linear-gradient(160deg,#171208,#000 60%);display:none;flex-direction:column;justify-content:center;padding:34px 30px}
+.menu.open{display:flex}
+.menu .close{align-self:flex-end;margin-bottom:26px}
+.menu a{display:flex;align-items:baseline;gap:16px;font-family:'Marcellus',serif;font-size:clamp(27px,7.5vw,40px);padding:11px 0;border-bottom:1px solid rgba(196,154,92,.18);opacity:0;transform:translateX(-34px)}
+.menu.open a{animation:menuIn .65s cubic-bezier(.2,.8,.2,1) forwards}
+.menu a small{font-family:'Manrope';font-size:10px;letter-spacing:.3em;color:var(--bronze)}
+.menu a:hover{color:#e8c98a;padding-left:10px}
+@keyframes menuIn{to{opacity:1;transform:none}}
+/* GERAL */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.rev{opacity:0;transform:translateY(38px);transition:opacity .95s ease,transform .95s cubic-bezier(.2,.8,.2,1)}
+.rev.on{opacity:1;transform:none}
+.claim{padding:66px 20px 6px;text-align:center}
+.claim h2{font-size:clamp(19px,5.6vw,36px);letter-spacing:.16em;line-height:1.55}
+.claim h2 b{color:var(--bronze);font-weight:400}
+.claim p{max-width:620px;margin:20px auto 0;color:#d9d2c6}
+.loc{overflow:hidden;margin:38px 0 8px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.loc div{display:inline-block;animation:mq 26s linear infinite;font-size:11px;letter-spacing:.34em;color:var(--mut)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.sec{padding:74px 20px 10px}
+.secHead{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:34px}
+.secHead h2{font-size:clamp(26px,7vw,42px);letter-spacing:.06em;line-height:1.15}
+.secHead h2 em{font-style:normal;color:var(--bronze)}
+.secHead .no{font-family:'Marcellus',serif;font-size:52px;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(196,154,92,.55)}
+.sec .sub{color:var(--mut);max-width:560px;margin:-18px 0 30px}
+/* SERVIÇOS — cards super criativos, cada um diferente */
+.svcGrid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.svc{position:relative;cursor:pointer}
+.svc .ph{overflow:hidden;position:relative}
+.svc .ph img{height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .6s}
+.svc:hover .ph img{transform:scale(1.045)}
+.svc .num{position:absolute;z-index:3;font-family:'Marcellus',serif;font-size:64px;line-height:1;color:transparent;-webkit-text-stroke:1.2px rgba(240,217,168,.85);text-shadow:none}
+.svc .tx{position:relative;z-index:2}
+.svc h3{font-size:21px;letter-spacing:.14em;margin-bottom:8px}
+.svc p{color:var(--mut);font-size:13.5px;max-width:400px}
+.svc .from{color:#e8c98a;font-size:11px;letter-spacing:.24em;font-weight:700;margin:14px 0 16px}
+/* 01 arco alto */
+.s1 .ph{height:520px;border-radius:999px 999px 26px 26px}
+.s1 .num{top:16px;right:22px}
+.s1 .tx{margin:-64px 22px 0;padding:24px;background:linear-gradient(150deg,rgba(42,31,17,.96),rgba(5,5,5,.96));border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(8px)}
+/* 02 deslocado com moldura */
+.s2{margin-top:110px}
+.s2 .ph{height:430px;border-radius:26px;clip-path:polygon(0 0,100% 6%,100% 100%,0 94%)}
+.s2::before{content:"";position:absolute;inset:-16px auto auto -16px;width:62%;height:62%;border:1px solid var(--bronze);border-radius:26px;opacity:.55;pointer-events:none}
+.s2 .num{bottom:118px;left:18px}
+.s2 .tx{padding:24px 6px 0 34px}
+/* 03 largo com vídeo/foto e texto sobreposto */
+.s3{grid-column:1/-1;margin-top:26px}
+.s3 .ph{height:460px;border-radius:30px}
+.s3 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.82),transparent 62%)}
+.s3 .tx{position:absolute;left:30px;bottom:30px;max-width:400px}
+.s3 .num{top:20px;right:26px}
+.s3 p{color:#e3dccf}
+/* 04 círculo + painel */
+.s4{grid-column:1/-1;display:grid;grid-template-columns:340px 1fr;gap:34px;align-items:center;margin-top:44px}
+.s4 .ph{height:340px;border-radius:50%;border:1px solid var(--line);padding:10px;background:conic-gradient(from 210deg,transparent,rgba(196,154,92,.65),transparent 42%)}
+.s4 .ph img{border-radius:50%}
+.s4 .num{top:-8px;left:8px}
+.s4 .tx{padding-right:12px}
+/* VÍDEO */
+.videoSec{margin-top:84px;position:relative;height:88svh;min-height:520px;overflow:hidden}
+.videoSec video{width:100%;height:100%;object-fit:cover}
+.videoSec::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72),transparent 35%,transparent 58%,rgba(0,0,0,.9))}
+.videoTxt{position:absolute;z-index:2;left:24px;right:24px;bottom:38px;text-align:center}
+.videoTxt h2{font-size:clamp(28px,8vw,52px);letter-spacing:.1em;line-height:1.2}
+.videoTxt h2 em{font-style:normal;color:#e8c98a}
+.videoTxt p{color:#e3dccf;margin:12px auto 20px;max-width:520px}
+/* PACOTES — mosaico, não fila */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.filters button{border:1px solid var(--line);background:rgba(196,154,92,.07);color:var(--mut);border-radius:999px;padding:9px 17px;font-size:11px;letter-spacing:.16em;font-weight:600;transition:.3s}
+.filters button.act{background:linear-gradient(120deg,#8a642f,#e8c98a);color:#14100a;border-color:transparent}
+.pkGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pkCard{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(196,154,92,.22);background:linear-gradient(155deg,rgba(196,154,92,.16),rgba(10,8,5,.96) 55%);padding:24px 22px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.pkCard::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(240,217,168,.16) 50%,transparent 60%);transform:translateX(-130%);transition:transform .9s ease}
+.pkCard:hover{transform:translateY(-7px) rotate(-.4deg);border-color:rgba(232,201,138,.65)}
+.pkCard:hover::before{transform:translateX(130%)}
+.pkCard:nth-child(3n+2){transform:translateY(22px)}
+.pkCard:nth-child(3n+2):hover{transform:translateY(14px) rotate(.4deg)}
+.pkCard .cat{font-size:9.5px;letter-spacing:.34em;color:var(--bronze);font-weight:700}
+.pkCard h3{font-size:20px;line-height:1.3;margin:12px 0 8px;min-height:52px}
+.pkCard .time{color:var(--mut);font-size:12px}
+.pkCard .price{font-family:'Marcellus',serif;font-size:25px;color:#f0d9a8;margin-top:18px}
+.pkCard .go{margin-top:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0d9a8,#8a642f);color:#14100a;font-weight:700;transition:transform .35s}
+.pkCard:hover .go{transform:rotate(-35deg) scale(1.1)}
+/* ESPAÇO / LOCAL */
+.spaceGrid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.spaceMain{position:relative;border-radius:30px;overflow:hidden}
+.spaceMain img{height:520px;object-fit:cover}
+.spaceMain .tag{position:absolute;left:20px;bottom:20px;background:rgba(0,0,0,.72);border:1px solid var(--line);backdrop-filter:blur(8px);border-radius:18px;padding:16px 19px}
+.spaceMain .tag b{font-family:'Marcellus',serif;font-size:19px;letter-spacing:.08em;display:block}
+.spaceMain .tag span{color:#e8c98a;font-size:11px;letter-spacing:.22em}
+.spaceSide{display:grid;gap:18px}
+.spaceSide .ph{border-radius:26px;overflow:hidden;position:relative}
+.spaceSide img{height:250px;object-fit:cover}
+.spaceSide .ph:nth-child(2){margin-left:44px;border-radius:999px 26px 26px 999px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px;text-align:center}
+.stats div{border-top:1px solid var(--line);padding-top:18px}
+.stats b{font-family:'Marcellus',serif;font-size:34px;color:#f0d9a8;display:block;line-height:1}
+.stats span{font-size:10px;letter-spacing:.26em;color:var(--mut)}
+.aboutTxt{max-width:720px;color:#d9d2c6;margin-top:34px}
+.aboutTxt p{margin-bottom:14px}.aboutTxt b{color:#f0d9a8;font-weight:600}
+/* FAQ / CONTACTO */
+.faq{border-top:1px solid var(--line)}
+.faq button{width:100%;background:none;border:none;border-bottom:1px solid var(--line);color:var(--txt);text-align:left;padding:19px 4px;font-family:'Marcellus',serif;font-size:17px;display:flex;justify-content:space-between;gap:14px}
+.faq button span{color:var(--bronze)}
+.faq .a{display:none;color:var(--mut);padding:0 4px 20px;max-width:720px}
+.faq .a.open{display:block;animation:fadeUp .5s both}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:38px;padding-bottom:80px}
+.contact p{color:var(--mut);margin-bottom:14px}.contact b{color:var(--txt)}
+form{display:flex;flex-direction:column;gap:12px}
+input,select,textarea{background:rgba(20,16,10,.85);border:1px solid var(--line);border-radius:14px;color:var(--txt);padding:14px 16px;font-family:inherit;font-size:14px;width:100%}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--bronze)}
+footer{border-top:1px solid var(--line);padding:42px 0 58px;color:var(--mut);font-size:13px;background:linear-gradient(180deg,transparent,rgba(138,100,47,.14))}
+footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
+/* MODAIS */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:90;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(5px)}
+.modal.open{display:flex}
+.sheet{background:linear-gradient(165deg,#1b1409,#070605 60%);border-top:1px solid rgba(232,201,138,.5);width:100%;max-width:580px;max-height:92svh;overflow:auto;border-radius:26px 26px 0 0;padding:28px 25px 36px;animation:up .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+.sheet img{height:230px;object-fit:cover;border-radius:18px;margin-bottom:19px}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.sheet .price{color:#f0d9a8;font-family:'Marcellus',serif;font-size:21px;margin-bottom:13px}
+.sheet p,.sheet li{color:var(--mut)}.sheet ul{margin:13px 0 22px 18px}
+.sheet .x{float:right;background:none;border:1px solid var(--line);color:var(--txt);border-radius:50%;width:38px;height:38px}
+.sheet .btn{width:100%;justify-content:center;padding:15px;margin-top:9px}
+.msg{font-size:13px;color:#e8c98a;min-height:20px;margin-top:9px}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;background:rgba(196,154,92,.08);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:11px;font-size:11px;letter-spacing:.16em;font-weight:700}
+.tabs button.act{background:linear-gradient(120deg,#8a642f,#e8c98a);color:#14100a;border:none}
+.hist{border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px;color:var(--mut);font-size:13px}
+.hist b{color:var(--txt)}
+@media(max-width:760px){
+.svcGrid{grid-template-columns:1fr;gap:54px}
+.s1 .ph{height:500px}.s2{margin-top:0}.s2 .ph{height:440px}.s3 .ph{height:500px}
+.s4{grid-template-columns:1fr;gap:26px}.s4 .ph{width:min(330px,86vw);height:min(330px,86vw);margin:0 auto}
+.pkGrid{grid-template-columns:1fr 1fr;gap:13px}.pkCard:nth-child(3n+2){transform:none}.pkCard:nth-child(even){transform:translateY(20px)}
+.pkCard{padding:20px 17px}.pkCard h3{font-size:17px;min-height:46px}.pkCard .price{font-size:20px}
+.spaceGrid,.contact{grid-template-columns:1fr}.spaceMain img{height:440px}.spaceSide .ph:nth-child(2){margin-left:34px}
+.heroTxt{top:13%}.top{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="media-1.js"></script><script src="media-2.js"></script><script src="media-3.js"></script><script src="media-4.js"></script><script src="media-5.js"></script><script src="img-swap.js"></script>
+
+<section class="hero" id="inicio">
+  <div class="ph"><img src="img/hero.jpg" alt="Carro preto de luxo no estúdio ÓNIX" fetchpriority="high"></div>
+  <div class="sweep"></div>
+  <header class="top">
+    <a class="logo" href="#inicio">ÓNIX<small>DETAILING</small></a>
+    <span class="topBtns">
+      <button class="btn" id="barConta">ENTRAR <i>→</i></button>
+      <button class="menuBtn" id="burger" aria-label="Abrir menu">MENU <span class="lines"><span></span><span></span><span></span></span></button>
+    </span>
+  </header>
+  <div class="heroTxt">
+    <div class="k">DETAILING · PROTEÇÃO · PRESENÇA</div>
+    <h1 id="heroName">ÓNIX</h1>
+    <div class="rule"></div>
+    <div class="rot" id="rotWord"></div>
+  </div>
+  <div class="scrollHint">DESLIZE</div>
+</section>
+
+<nav class="menu" id="menu">
+  <button class="menuBtn close" id="menuClose">FECHAR <span class="lines"><span></span><span></span><span></span></span></button>
+  <a href="#inicio"><small>01</small>Início</a>
+  <a href="#servicos"><small>02</small>Serviços</a>
+  <a href="#pacotes"><small>03</small>Pacotes e Preços</a>
+  <a href="#espaco"><small>04</small>O Espaço</a>
+  <a href="#sobre"><small>05</small>Sobre</a>
+  <a href="#faqs"><small>06</small>FAQs</a>
+  <a href="#contacto"><small>07</small>Contacto</a>
+  <a href="#" id="menuConta"><small>08</small>A Minha Conta</a>
+</nav>
+
+<main>
+<section class="claim rev">
+  <h2>REALÇAR <b>|</b> PROTEGER <b>|</b> MANTER <b>|</b> PERSONALIZAR</h2>
+  <p>A ÓNIX nasceu da paixão por carros e pela apresentação de cada carro. Reescrevemos a forma de cuidar da pintura, do interior e da proteção — à mão, ao detalhe.</p>
+</section>
+<div class="loc"><div id="locTrack"></div></div>
+
+<section class="wrap sec" id="servicos">
+  <div class="secHead rev"><h2>Serviços<br><em>da casa</em></h2><span class="no">01</span></div>
+  <div class="svcGrid">
+    <article class="svc s1 rev" data-cat="Detailing">
+      <div class="ph"><img src="img/detailing.jpg" alt="Técnico a fazer detailing à mão num carro de luxo"></div><span class="num">01</span>
+      <div class="tx"><h3>DETAILING</h3><p>Recuperação, realce, preservação e manutenção contínua da pintura e do interior.</p>
+      <div class="from">DESDE 3.850 MT</div><button class="btn">VER PACOTES <i>→</i></button></div>
+    </article>
+    <article class="svc s2 rev" data-cat="Proteção">
+      <div class="ph"><img src="img/ppf.jpg" alt="Aplicação de película de proteção numa guarda preta"></div><span class="num">02</span>
+      <div class="tx"><h3>PELÍCULA DE PROTEÇÃO</h3><p>Película desenhada à medida para qualquer superfície pintada, fibra de carbono ou acabamentos do interior.</p>
+      <div class="from">DESDE 14.900 MT</div><button class="btn">VER PACOTES <i>→</i></button></div>
+    </article>
+    <article class="svc s3 rev" data-cat="Manutenção">
+      <div class="ph"><img src="img/maint.jpg" alt="Carro de luxo coberto de espuma na lavagem"></div><span class="num">03</span>
+      <div class="tx"><h3>MANUTENÇÃO</h3><p>As lavagens de manutenção mantêm a qualidade e a duração de cada tratamento.</p>
+      <div class="from">DESDE 950 MT</div><button class="btn">VER PACOTES <i>→</i></button></div>
+    </article>
+    <article class="svc s4 rev" data-cat="Personalização">
+      <div class="ph"><img src="img/custom.jpg" alt="Aplicação de película personalizada num carro desportivo"></div><span class="num">04</span>
+      <div class="tx"><h3>PERSONALIZAÇÃO</h3><p>Cabine de pintura, película de cor e estofos à medida. O seu carro, sem limites e sem igual.</p>
+      <div class="from">DESDE 18.000 MT</div><button class="btn">VER PACOTES <i>→</i></button></div>
+    </article>
+  </div>
+</section>
+
+<section class="videoSec rev">
+  <video src="vid/video.mp4" poster="img/maint.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="videoTxt">
+    <h2>O cuidado vê-se<br><em>em cada reflexo</em></h2>
+    <p>Espuma, mão e paciência. É assim que um carro volta a parecer novo.</p>
+    <button class="btn" id="videoBook">PEDIR RESERVA <i>→</i></button>
+  </div>
+</section>
+
+<section class="wrap sec" id="pacotes">
+  <div class="secHead rev"><h2>Pacotes<br><em>e preços</em></h2><span class="no">02</span></div>
+  <p class="sub">Toque num pacote para ver o que está incluído. Preços em meticais, para carros ligeiros.</p>
+  <div class="filters" id="filters"></div>
+  <div class="pkGrid" id="pkGrid"></div>
+</section>
+
+<section class="wrap sec" id="espaco">
+  <div class="secHead rev"><h2>O espaço<br><em>ÓNIX</em></h2><span class="no">03</span></div>
+  <p class="sub">Um estúdio fechado, luz de inspeção em todo o teto e bancadas só para o seu carro. Venha conhecer o local.</p>
+  <div class="spaceGrid">
+    <div class="spaceMain rev"><img src="img/espaco.jpg" alt="Carro preto no túnel de luz do estúdio ÓNIX">
+      <div class="tag"><span>ESTÚDIO E SHOWROOM</span><b>Av. Julius Nyerere, n.º 1234</b>Maputo · Seg. a Sáb. 08h00–18h00</div></div>
+    <div class="spaceSide">
+      <div class="ph rev"><img src="img/equipa.jpg" alt="Técnico da equipa a polir um carro"></div>
+      <div class="ph rev"><img src="img/interior.jpg" alt="Limpeza detalhada do interior do carro"></div>
+    </div>
+  </div>
+  <div class="stats rev">
+    <div><b data-count="12">0</b><span>PACOTES</span></div>
+    <div><b data-count="7">0</b><span>ANOS DE GARANTIA PPF</span></div>
+    <div><b data-count="4">0</b><span>SERVIÇOS DA CASA</span></div>
+  </div>
+  <div class="aboutTxt rev" id="sobre">
+    <p>A ÓNIX é especialista em detailing e película de proteção de pintura. As nossas instalações têm técnicos experientes em polimento, cerâmica e película, num ambiente pensado para entregar a melhor qualidade possível.</p>
+    <p>Um cuidado completo do carro: do <b>realce</b> e da <b>proteção</b> até à <b>manutenção</b> regular e à <b>personalização</b>.</p>
+  </div>
+</section>
+
+<section class="wrap sec" id="faqs">
+  <div class="secHead rev"><h2>Perguntas<br><em>frequentes</em></h2><span class="no">04</span></div>
+  <div class="faq" id="faqList"></div>
+</section>
+
+<section class="wrap sec" id="contacto">
+  <div class="secHead rev"><h2>Pedir<br><em>reserva</em></h2><span class="no">05</span></div>
+  <p class="sub">A reserva é feita com a sua conta. Entre ou crie conta e escolha o pacote, o dia e a hora.</p>
+  <div class="contact">
+    <div>
+      <p><b>Endereço</b><br>Av. Julius Nyerere, n.º 1234<br>Maputo, Moçambique</p>
+      <p><b>Contacto</b><br>Reservas e mensagens pela sua conta, no chat da ÓNIX.</p>
+      <p><b>Horário</b><br>Segunda a sábado, 08h00 – 18h00</p>
+      <button class="btn" id="ctaConta" style="margin-top:8px">ENTRAR / CRIAR CONTA <i>→</i></button>
+    </div>
+    <form id="bookForm">
+      <select id="bkPack" required></select>
+      <input id="bkCar" placeholder="Carro (marca e modelo)" required>
+      <input id="bkDate" type="date" required>
+      <select id="bkTime" required><option value="">Hora</option><option>08h00</option><option>10h00</option><option>12h00</option><option>14h00</option><option>16h00</option></select>
+      <textarea id="bkNote" rows="3" placeholder="O que podemos fazer por si?"></textarea>
+      <button class="btn" type="submit" style="justify-content:center;padding:15px">CONFIRMAR RESERVA <i>→</i></button>
+      <div class="msg" id="bookMsg"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>ÓNIX DETAILING — Av. Julius Nyerere, n.º 1234, Maputo</span>
+  <span>
+  <a href="#" id="footAdmin">Área da proprietária</a> · <a href="#" data-doc="priv">Privacidade</a> · <a href="#" data-doc="terms">Termos</a></span>
+</div></footer>
+
+<div class="modal" id="packModal"><div class="sheet">
+  <button class="x" data-close>×</button><img id="pmImg" src="img/detailing.jpg" alt="">
+  <h3 id="pmName"></h3><div class="price" id="pmPrice"></div>
+  <p id="pmDesc"></p><ul id="pmInc"></ul>
+  <button class="btn" id="pmBook">RESERVAR ESTE PACOTE <i>→</i></button>
+</div></div>
+
+<div class="modal" id="contaModal"><div class="sheet">
+  <button class="x" data-close>×</button>
+  <div id="contaOut"><h3>A Minha Conta</h3>
+    <div class="tabs"><button id="tabLogin" class="act">ENTRAR</button><button id="tabReg">CRIAR CONTA</button></div>
+    <form id="loginForm"><input id="liEmail" type="email" placeholder="E-mail" required><input id="liPass" type="password" placeholder="Senha" required><button class="btn" type="submit">ENTRAR <i>→</i></button></form>
+    <form id="regForm" style="display:none"><input id="rgName" placeholder="Nome completo" required><input id="rgPhone" placeholder="Telefone / WhatsApp" required><input id="rgEmail" type="email" placeholder="E-mail" required><input id="rgPass" type="password" placeholder="Criar senha" required minlength="4"><button class="btn" type="submit">CRIAR CONTA <i>→</i></button></form>
+    <div class="msg" id="contaMsg"></div>
+  </div>
+  <div id="contaIn" style="display:none"><h3 id="contaHello"></h3>
+    <p style="color:var(--mut);margin-bottom:16px">As suas reservas e mensagens ficam guardadas aqui.</p>
+    <div id="histList"></div>
+    <form id="chatForm"><textarea id="chatTxt" rows="2" placeholder="Mensagem para a ÓNIX"></textarea><button class="btn ghost" type="submit">ENVIAR MENSAGEM <i>→</i></button></form>
+    <div class="msg" id="chatMsg"></div>
+    <button class="btn ghost" id="logoutBtn">SAIR</button>
+  </div>
+</div></div>
+
+<div class="modal" id="adminModal"><div class="sheet">
+  <button class="x" data-close>×</button><h3>Área da Proprietária</h3>
+  <form id="adminForm"><input id="adPass" type="password" placeholder="Senha da proprietária" required><button class="btn" type="submit">ENTRAR <i>→</i></button></form>
+  <div class="msg" id="adminMsg"></div><div id="adminData"></div>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mt=v=>v.toLocaleString('pt-MZ')+' MT';
+const IMG={Detailing:'img/detailing.jpg','Proteção':'img/ppf.jpg','Manutenção':'img/maint.jpg','Personalização':'img/custom.jpg'};
+const PACKS=[
+{name:'Lavagem de Manutenção',cat:'Manutenção',price:950,time:'1 hora',desc:'Lavagem segura à mão para manter o tratamento do seu carro.',inc:['Lavagem exterior à mão','Jantes e pneus','Vidros por dentro e por fora','Aspiração rápida']},
+{name:'Lavagem Premium',cat:'Manutenção',price:1650,time:'2 horas',desc:'Lavagem completa com descontaminação leve e acabamento.',inc:['Tudo da Lavagem de Manutenção','Descontaminação da pintura','Cera líquida de proteção','Limpeza de plásticos e borrachas']},
+{name:'Interior Completo',cat:'Detailing',price:3850,time:'Meio dia',desc:'Limpeza profunda de todo o interior, bancos, tapetes e teto.',inc:['Aspiração e extração de bancos','Limpeza de pele e plásticos','Teto e painéis das portas','Eliminação de odores']},
+{name:'Polimento 1 Etapa',cat:'Detailing',price:7500,time:'1 dia',desc:'Realce do brilho e remoção de marcas leves da pintura.',inc:['Lavagem e descontaminação','Polimento de realce','Proteção com selante','Acabamento de jantes e vidros']},
+{name:'Correção de Pintura',cat:'Detailing',price:12900,time:'2 dias',desc:'Correção em várias etapas para riscos e marcas de lavagem.',inc:['Medição da espessura da pintura','Correção em 2 a 3 etapas','Polimento final de brilho','Selante de proteção']},
+{name:'Detailing Completo',cat:'Detailing',price:16500,time:'2 dias',desc:'O cuidado total: exterior corrigido e interior como novo.',inc:['Correção de pintura','Interior completo','Motor limpo e protegido','Jantes, vidros e faróis']},
+{name:'Cerâmica 1 Ano',cat:'Proteção',price:14900,time:'1 dia',desc:'Revestimento cerâmico com brilho e proteção por 12 meses.',inc:['Polimento de preparação','Cerâmica na pintura','Cerâmica nos vidros','Manutenção programada']},
+{name:'Cerâmica 3 Anos',cat:'Proteção',price:24500,time:'2 dias',desc:'Proteção cerâmica reforçada, com garantia de 3 anos.',inc:['Correção de pintura incluída','Cerâmica reforçada na pintura','Jantes e plásticos protegidos','Revisões anuais incluídas']},
+{name:'Película Frente Completa',cat:'Proteção',price:32000,time:'2 dias',desc:'Película de proteção no para-choques, capô, guardas e espelhos.',inc:['Película desenhada à medida','Para-choques e capô','Guardas e espelhos','Garantia de 5 anos']},
+{name:'Película Carro Completo',cat:'Proteção',price:78000,time:'5 dias',desc:'O carro inteiro coberto com película de proteção invisível.',inc:['Cobertura total da pintura','Acabamentos interiores','Garantia de 7 anos','Lavagens de manutenção incluídas']},
+{name:'Jantes, Vidros e Faróis',cat:'Manutenção',price:2750,time:'Meio dia',desc:'Recuperação e proteção de jantes, vidros e faróis.',inc:['Descontaminação das jantes','Polimento de faróis','Proteção repelente nos vidros','Acabamento dos pneus']},
+{name:'Personalização de Interior',cat:'Personalização',price:18000,from:true,time:'Sob consulta',desc:'Estofos, pele e acabamentos feitos à medida do seu gosto.',inc:['Escolha de pele e costuras','Bancos e painéis','Volante e manete','Orçamento sem compromisso']}];
+const FAQS=[
+['Quanto tempo demora um detailing completo?','Normalmente 2 dias. Confirmamos o prazo na reserva, conforme o estado do carro.'],
+['A película de proteção nota-se no carro?','Não. A película é transparente e desenhada à medida de cada painel.'],
+['Preciso de marcar com antecedência?','Sim. As reservas são feitas pela sua conta, com escolha do dia e da hora.'],
+['Como pago?','Paga no local, por M-Pesa, e-Mola ou transferência, no fim do serviço.'],
+['Onde ficam?','Av. Julius Nyerere, n.º 1234, Maputo. Segunda a sábado, das 08h00 às 18h00.']];
+/* hero: letras + palavra a rodar */
+$('#heroName').innerHTML=[...'ÓNIX'].map((c,i)=>`<span style="animation-delay:${.25+i*.14}s">${c}</span>`).join('');
+const WORDS=['REALÇAR','PROTEGER','MANTER','PERSONALIZAR'];let wi=0;
+const rot=()=>{$('#rotWord').innerHTML='<b>'+WORDS[wi%4]+'</b>';wi++;};rot();setInterval(rot,2100);
+const loc='MAPUTO&nbsp;&nbsp;|&nbsp;&nbsp;MATOLA&nbsp;&nbsp;|&nbsp;&nbsp;BEIRA&nbsp;&nbsp;|&nbsp;&nbsp;NAMPULA&nbsp;&nbsp;|&nbsp;&nbsp;TETE&nbsp;&nbsp;|&nbsp;&nbsp;QUELIMANE&nbsp;&nbsp;|&nbsp;&nbsp;INHAMBANE&nbsp;&nbsp;|&nbsp;&nbsp;XAI-XAI&nbsp;&nbsp;|&nbsp;&nbsp;';
+$('#locTrack').innerHTML=loc+loc;
+/* pacotes em mosaico com filtros */
+const CATS=['Todos','Detailing','Proteção','Manutenção','Personalização'];
+$('#filters').innerHTML=CATS.map((c,i)=>`<button class="${i?'':'act'}" data-cat="${c}">${c.toUpperCase()}</button>`).join('');
+function renderPacks(cat='Todos'){
+ $('#pkGrid').innerHTML=PACKS.map((p,i)=>({p,i})).filter(x=>cat==='Todos'||x.p.cat===cat).map(({p,i})=>
+ `<article class="pkCard" data-i="${i}"><div class="cat">${p.cat.toUpperCase()} · ${p.time.toUpperCase()}</div>
+ <h3>${p.name}</h3><div class="time">${p.desc}</div>
+ <div class="price">${p.from?'Desde ':''}${mt(p.price)}</div><div class="go">→</div></article>`).join('');
+ $$('#pkGrid .pkCard').forEach(c=>c.onclick=()=>openPack(+c.dataset.i));}
+renderPacks();
+$$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('act'));b.classList.add('act');renderPacks(b.dataset.cat);});
+$('#bkPack').innerHTML='<option value="">Escolha o pacote</option>'+PACKS.map(p=>`<option>${p.name} — ${mt(p.price)}</option>`).join('');
+let curPack=null;
+function openPack(i){const p=PACKS[i];curPack=p;$('#pmImg').src=IMG[p.cat];$('#pmName').textContent=p.name;
+$('#pmPrice').textContent=(p.from?'Desde ':'')+mt(p.price)+' · '+p.time;$('#pmDesc').textContent=p.desc;
+$('#pmInc').innerHTML=p.inc.map(x=>`<li>${x}</li>`).join('');$('#packModal').classList.add('open');}
+$$('.svc').forEach(s=>s.onclick=()=>openPack(PACKS.findIndex(p=>p.cat===s.dataset.cat)));
+$('#pmBook').onclick=()=>{$('#packModal').classList.remove('open');
+ if(!user()){openConta('Entre ou crie conta para reservar.');return;}
+ $('#bkPack').selectedIndex=PACKS.indexOf(curPack)+1;
+ document.getElementById('contacto').scrollIntoView({behavior:'smooth'});};
+$('#videoBook').onclick=()=>document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+$('#faqList').innerHTML=FAQS.map(f=>`<button>${f[0]}<span>+</span></button><div class="a">${f[1]}</div>`).join('');
+$$('#faqList button').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling,o=a.classList.contains('open');
+ $$('#faqList .a').forEach(x=>x.classList.remove('open'));if(!o)a.classList.add('open');});
+$('#burger').onclick=()=>{$('#menu').classList.add('open');
+ $$('#menu a').forEach((a,i)=>a.style.animationDelay=(i*.07)+'s');};
+$('#menuClose').onclick=()=>$('#menu').classList.remove('open');
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('open'));
+$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m)m.classList.remove('open')});
+const db={get users(){return JSON.parse(localStorage.getItem('onix_users')||'[]')},set users(v){localStorage.setItem('onix_users',JSON.stringify(v))},
+get books(){return JSON.parse(localStorage.getItem('onix_books')||'[]')},set books(v){localStorage.setItem('onix_books',JSON.stringify(v))},
+get msgs(){return JSON.parse(localStorage.getItem('onix_msgs')||'[]')},set msgs(v){localStorage.setItem('onix_msgs',JSON.stringify(v))}};
+const user=()=>JSON.parse(localStorage.getItem('onix_session')||'null');
+function openConta(msg){renderConta();$('#contaModal').classList.add('open');if(msg)$('#contaMsg').textContent=msg;}
+$('#menuConta').onclick=e=>{e.preventDefault();openConta();};
+$('#ctaConta').onclick=()=>openConta();$('#barConta').onclick=()=>openConta();
+$('#footAdmin').onclick=e=>{e.preventDefault();$('#adminForm').style.display='flex';$('#adminData').innerHTML='';$('#adminModal').classList.add('open');};
+$$('[data-doc]').forEach(a=>a.onclick=e=>{e.preventDefault();const k=a.dataset.doc;
+ $('#adminModal').classList.add('open');$('#adminForm').style.display='none';
+ $('#adminData').innerHTML='<h3>'+(k==='priv'?'Privacidade':'Termos')+'</h3><p>'+(k==='priv'?'Guardamos apenas os dados necessários para reservas e mensagens: nome, telefone, e-mail e histórico. Não vendemos os seus dados. Pode pedir a remoção a qualquer momento pelo contacto.':'Reservas podem ser remarcadas até 24 horas antes sem custo. O pagamento é feito no fim do serviço, por M-Pesa, e-Mola ou transferência. Prazos e garantia de cada pacote são confirmados na reserva.')+'</p>';});
+$('#tabLogin').onclick=()=>{$('#tabLogin').classList.add('act');$('#tabReg').classList.remove('act');$('#loginForm').style.display='flex';$('#regForm').style.display='none';};
+$('#tabReg').onclick=()=>{$('#tabReg').classList.add('act');$('#tabLogin').classList.remove('act');$('#regForm').style.display='flex';$('#loginForm').style.display='none';};
+$('#regForm').onsubmit=e=>{e.preventDefault();
+ const u={name:$('#rgName').value.trim(),phone:$('#rgPhone').value.trim(),email:$('#rgEmail').value.trim().toLowerCase(),pass:$('#rgPass').value};
+ if(db.users.some(x=>x.email===u.email)){$('#contaMsg').textContent='Este e-mail já tem conta. Entre.';return;}
+ db.users=[...db.users,u];localStorage.setItem('onix_session',JSON.stringify(u));renderConta();};
+$('#loginForm').onsubmit=e=>{e.preventDefault();
+ const u=db.users.find(x=>x.email===$('#liEmail').value.trim().toLowerCase()&&x.pass===$('#liPass').value);
+ if(!u){$('#contaMsg').textContent='E-mail ou senha incorretos.';return;}
+ localStorage.setItem('onix_session',JSON.stringify(u));renderConta();};
+$('#logoutBtn').onclick=()=>{localStorage.removeItem('onix_session');renderConta();};
+function renderConta(){const u=user();$('#contaOut').style.display=u?'none':'block';$('#contaIn').style.display=u?'block':'none';
+ if(!u)return;$('#contaHello').textContent='Olá, '+u.name.split(' ')[0];
+ const mine=db.books.filter(b=>b.email===u.email);
+ $('#histList').innerHTML=mine.length?mine.map(b=>`<div class="hist"><b>${b.pack}</b><br>${b.car} · ${b.date} às ${b.time}<br>Estado: ${b.status}</div>`).join(''):'<div class="hist">Ainda não tem reservas.</div>';}
+$('#chatForm').onsubmit=e=>{e.preventDefault();const u=user();if(!u){openConta('Entre ou crie conta para falar connosco.');return}
+ db.msgs=[...db.msgs,{email:u.email,name:u.name,txt:$('#chatTxt').value.trim(),at:new Date().toISOString()}];
+ $('#chatTxt').value='';$('#chatMsg').textContent='Mensagem enviada. Respondemos em breve.';};
+$('#bookForm').onsubmit=e=>{e.preventDefault();const u=user();
+ if(!u){openConta('Entre ou crie conta para confirmar a reserva.');return;}
+ db.books=[...db.books,{email:u.email,name:u.name,phone:u.phone,pack:$('#bkPack').value,car:$('#bkCar').value.trim(),date:$('#bkDate').value,time:$('#bkTime').value,note:$('#bkNote').value.trim(),status:'Pendente de confirmação'}];
+ $('#bookMsg').textContent='Reserva registada. Vamos confirmar por telefone/WhatsApp.';e.target.reset();};
+if(location.hash==='#admin')$('#adminModal').classList.add('open');
+$('#adminForm').onsubmit=e=>{e.preventDefault();
+ if($('#adPass').value!==''){$('#adminMsg').textContent='Senha incorreta.';return;}
+ $('#adminForm').style.display='none';$('#adminMsg').textContent='';
+ const b=db.books,m=db.msgs;
+ $('#adminData').innerHTML='<h3 style="margin:14px 0 10px">Reservas ('+b.length+')</h3>'+
+ (b.length?b.map((x,i)=>`<div class="hist"><b>${x.pack}</b><br>${x.name} · ${x.phone}<br>${x.car} · ${x.date} às ${x.time}<br>${x.note||''}<br><button class="btn ghost" onclick="delBook(${i})" style="margin-top:8px;padding:7px 16px">Apagar</button></div>`).join(''):'<div class="hist">Sem reservas.</div>')+
+ '<h3 style="margin:18px 0 10px">Mensagens ('+m.length+')</h3>'+
+ (m.length?m.map(x=>`<div class="hist"><b>${x.name}</b> (${x.email})<br>${x.txt}</div>`).join(''):'<div class="hist">Sem mensagens.</div>');};
+window.delBook=i=>{const b=db.books;b.splice(i,1);db.books=b;$('#adminForm').dispatchEvent(new Event('submit'));};
+/* animações + contadores */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('on');
+ e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;
+  const t=setInterval(()=>{n++;el.textContent=n;if(n>=end)clearInterval(t);},70);});}),{threshold:.1});
+$$('.rev').forEach(el=>io.observe(el));
+</script><script src="supabase.js"></script><script src="funcional.js"></script>
+<!-- chat-sem-tapar: chat só após conta; painel não esconde botões do site -->
+<style id="chat-sem-tapar-css">
+.modal.chat-mode,.overlay.chat-mode,#ov.chat-mode{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;align-items:flex-end!important;padding:0 10px 10px!important}
+.modal.chat-mode>.sheet,.overlay.chat-mode>.sheet,#ov.chat-mode>.sheet{pointer-events:auto!important;max-height:min(68svh,620px)!important;width:min(620px,100%)!important}
+.sheet.chat-mode{max-height:min(68svh,620px)!important}
+.sheet.chat-mode.on{top:auto!important;bottom:10px!important;left:50%!important;right:auto!important;transform:translate(-50%,0)!important;width:min(620px,calc(100vw - 20px))!important}
+#scrim.chat-mode,.scrim.chat-mode{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;opacity:0!important}
+</style>
+<script id="chat-sem-tapar-js">
+(function(){
+ var SEL='#chatlog,#chatBox,#chatHist,#chatTxtNav,#chatTexto,#chatForm,#msText';
+ function vis(el){return !!(el&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')}
+ function sync(){
+  var found=null;
+  document.querySelectorAll(SEL).forEach(function(el){
+   if(found||!vis(el))return;
+   var box=el.closest('.modal,.overlay,#ov')||el.closest('.sheet,#sheet,#contactSheet');
+   if(!box)return;
+   if(box.classList.contains('sheet')&&!box.classList.contains('on')&&box.id==='contactSheet')return;
+   found=box;
+  });
+  document.querySelectorAll('.chat-mode').forEach(function(el){if(el!==found&&el.id!=='scrim')el.classList.remove('chat-mode')});
+  var scrim=document.getElementById('scrim');
+  if(found){if(!found.classList.contains('chat-mode'))found.classList.add('chat-mode');if(scrim&&!scrim.classList.contains('chat-mode'))scrim.classList.add('chat-mode');if(document.body.style.overflow)document.body.style.overflow='';}
+  else if(scrim&&scrim.classList.contains('chat-mode'))scrim.classList.remove('chat-mode');
+ }
+ new MutationObserver(sync).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+ document.addEventListener('click',function(){setTimeout(sync,60);setTimeout(sync,450)},true);
+ sync();
+})();
+</script>
+</body></html>
