@@ -194,7 +194,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:22px;flex-wrap:wrap}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style><style>img[src^="img/"],img[src^="assets/"]{opacity:0!important}</style></head>
-<body><script src="img-1.js?v=20261227c"></script><script src="img-2.js?v=20261227c"></script><script src="img-3.js?v=20261227c"></script><script src="img-4.js?v=20261227c"></script><script src="media-1.js?v=20261227c"></script><script src="media-2.js?v=20261227c"></script><script src="media-3.js?v=20261227c"></script><script src="media-4.js?v=20261227c"></script><script src="media-5.js?v=20261227c"></script><script src="img-swap.js?v=20261227c"></script>
+<body><script src="img-1.js?v=20261227d"></script><script src="img-swap.js?v=20261227d"></script><script defer src="img-2.js?v=20261227d"></script><script defer src="img-3.js?v=20261227d"></script><script defer src="img-4.js?v=20261227d"></script><script defer src="media-1.js?v=20261227d"></script><script defer src="media-2.js?v=20261227d"></script><script defer src="media-3.js?v=20261227d"></script><script defer src="media-4.js?v=20261227d"></script><script defer src="media-5.js?v=20261227d"></script>
 
 <section class="hero" id="inicio">
   <div class="ph"><img src="img/hero.jpg" alt="Carro preto de luxo no estúdio ÓNIX" fetchpriority="high"></div>
@@ -470,7 +470,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
  e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let n=0;
   const t=setInterval(()=>{n++;el.textContent=n;if(n>=end)clearInterval(t);},70);});}),{threshold:.1});
 $$('.rev').forEach(el=>io.observe(el));
-</script><script src="supabase.js?v=20261227c"></script><script src="funcional.js?v=20261227c"></script>
+</script><script src="supabase.js?v=20261227d"></script><script src="funcional.js?v=20261227d"></script>
 <!-- chat-sem-tapar: chat só após conta; painel não esconde botões do site -->
 <style id="chat-sem-tapar-css">
 .modal.chat-mode,.overlay.chat-mode,#ov.chat-mode{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important;align-items:flex-end!important;padding:0 10px 10px!important}
